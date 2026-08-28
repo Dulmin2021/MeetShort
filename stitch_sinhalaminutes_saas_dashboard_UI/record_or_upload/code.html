@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Record / Upload - SinhalaMinutes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Hanken+Grotesk:wght@600;700&amp;family=Noto+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-primary-fixed-variant": "#005049",
+                        "on-background": "#0b1c30",
+                        "on-secondary-container": "#5c647a",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#727577",
+                        "on-primary-container": "#f4fffc",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "outline": "#6d7a77",
+                        "on-tertiary-container": "#fbfdff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "surface-container-high": "#dce9ff",
+                        "inverse-primary": "#6bd8cb",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "outline-variant": "#bcc9c6",
+                        "surface-container": "#e5eeff",
+                        "primary": "#00685f",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "tertiary": "#595c5e",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#00201d",
+                        "primary-container": "#008378",
+                        "on-surface-variant": "#3d4947",
+                        "on-error": "#ffffff",
+                        "secondary": "#565e74",
+                        "surface": "#f8f9ff",
+                        "secondary-container": "#dae2fd",
+                        "tertiary-fixed": "#e0e3e5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#131b2e",
+                        "primary-fixed": "#89f5e7",
+                        "surface-container-highest": "#d3e4fe",
+                        "background": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "surface-tint": "#006a61",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#dae2fd",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#eff4ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "card-padding": "24px",
+                        "sidebar-width": "280px",
+                        "gutter": "24px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["JetBrains Mono"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "body-md": ["Noto Sans"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-lg": ["Noto Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.8", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .pulse-ring {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0; }
+        }
+        
+        .waveform-bar {
+            animation: waveform 1s ease-in-out infinite alternate;
+        }
+        .waveform-bar:nth-child(2) { animation-delay: -0.2s; }
+        .waveform-bar:nth-child(3) { animation-delay: -0.4s; }
+        .waveform-bar:nth-child(4) { animation-delay: -0.6s; }
+        .waveform-bar:nth-child(5) { animation-delay: -0.8s; }
+        
+        @keyframes waveform {
+            0% { height: 10px; }
+            100% { height: 40px; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- Side Navigation Shell -->
+<nav class="fixed left-0 top-0 h-full w-sidebar-width border-r border-outline-variant dark:border-outline bg-surface-container-low dark:bg-surface-container-lowest hidden md:flex flex-col p-4 gap-2 z-40">
+<div class="mb-8 px-4 py-2">
+<h1 class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed">SinhalaMinutes</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Pro SaaS</p>
+</div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-label-sm text-label-sm">Meetings</span>
+</a>
+<!-- Active Tab Intent Fallback: Record/Upload aligns with Recordings -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary font-bold transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mic</span>
+<span class="font-label-sm text-label-sm">Recordings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[280px] flex flex-col h-screen">
+<!-- Top App Bar (Mobile Nav Shell) -->
+<header class="md:hidden flex justify-between items-center h-16 px-gutter w-full border-b border-outline-variant bg-surface sticky top-0 z-50 shadow-sm">
+<div class="font-headline-sm text-headline-sm text-primary">SinhalaMinutes</div>
+<button class="text-on-surface-variant p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Centered Focus Mode Layout for Record/Upload -->
+<div class="flex-1 flex flex-col items-center justify-center p-gutter max-w-container-max mx-auto w-full relative">
+<div class="text-center mb-12">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">සජීවීව පටිගත කරන්න</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Record Live Audio</p>
+</div>
+<!-- Record Interface -->
+<div class="flex flex-col items-center mb-16 relative">
+<!-- Pulsating Ring -->
+<div class="absolute w-40 h-40 bg-primary/20 rounded-full pulse-ring z-0" id="pulseRing" style="display: none;"></div>
+<!-- Record Button -->
+<button class="w-32 h-32 bg-primary rounded-full flex items-center justify-center shadow-lg hover:bg-primary-container transition-colors duration-200 z-10 relative group" id="recordBtn">
+<span class="material-symbols-outlined text-on-primary text-5xl transition-transform group-hover:scale-110" id="micIcon" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+<!-- Live Timer & Waveform (Hidden by default) -->
+<div class="mt-8 flex flex-col items-center opacity-0 transition-opacity duration-300 pointer-events-none absolute top-full" id="recordingUI">
+<div class="font-label-sm text-label-sm text-primary mb-4 text-2xl" id="timer">00:00:00</div>
+<div class="flex items-end gap-1 h-12">
+<div class="w-1 bg-primary rounded-full waveform-bar"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar"></div>
+</div>
+</div>
+</div>
+<!-- Divider -->
+<div class="flex items-center w-full max-w-md my-8">
+<div class="flex-1 border-t border-outline-variant"></div>
+<span class="px-4 font-label-sm text-label-sm text-on-surface-variant">OR</span>
+<div class="flex-1 border-t border-outline-variant"></div>
+</div>
+<!-- Upload Interface -->
+<div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl p-8 flex flex-col items-center justify-center cursor-pointer hover:border-primary transition-colors border-dashed shadow-sm">
+<span class="material-symbols-outlined text-4xl text-primary mb-4">cloud_upload</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">ගොනුව එක් කරන්න</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mb-6">Drag and drop audio files here, or click to browse.</p>
+<button class="bg-surface-variant text-on-surface px-6 py-2 rounded-full font-label-sm text-label-sm hover:bg-secondary-container transition-colors">
+                    Select File
+                </button>
+<!-- Hidden Progress Bar (for simulation) -->
+<div class="w-full mt-6 hidden" id="uploadProgress">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mb-1">
+<span>Uploading...</span>
+<span>45%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 45%"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple Interaction Logic for Record Button
+        const recordBtn = document.getElementById('recordBtn');
+        const pulseRing = document.getElementById('pulseRing');
+        const recordingUI = document.getElementById('recordingUI');
+        const micIcon = document.getElementById('micIcon');
+        let isRecording = false;
+        let timerInterval;
+        let seconds = 0;
+
+        function updateTimer() {
+            seconds++;
+            const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
+            const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
+            const s = (seconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer').innerText = `${h}:${m}:${s}`;
+        }
+
+        recordBtn.addEventListener('click', () => {
+            isRecording = !isRecording;
+            
+            if (isRecording) {
+                // Start Recording State
+                pulseRing.style.display = 'block';
+                recordingUI.style.opacity = '1';
+                recordingUI.style.pointerEvents = 'auto';
+                recordingUI.classList.remove('absolute');
+                micIcon.innerText = 'stop';
+                recordBtn.classList.replace('bg-primary', 'bg-error');
+                recordBtn.classList.replace('hover:bg-primary-container', 'hover:bg-error-container');
+                timerInterval = setInterval(updateTimer, 1000);
+            } else {
+                // Stop Recording State
+                pulseRing.style.display = 'none';
+                recordingUI.style.opacity = '0';
+                setTimeout(() => {
+                    recordingUI.style.pointerEvents = 'none';
+                    recordingUI.classList.add('absolute');
+                }, 300);
+                micIcon.innerText = 'mic';
+                recordBtn.classList.replace('bg-error', 'bg-primary');
+                recordBtn.classList.replace('hover:bg-error-container', 'hover:bg-primary-container');
+                clearInterval(timerInterval);
+                seconds = 0;
+                document.getElementById('timer').innerText = '00:00:00';
+            }
+        });
+    </script>
+</body></html>

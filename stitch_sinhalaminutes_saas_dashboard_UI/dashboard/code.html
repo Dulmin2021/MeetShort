@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SinhalaMinutes - Dashboard</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;family=Noto+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "error": "#ba1a1a",
+                            "on-tertiary-fixed": "#191c1e",
+                            "on-primary-fixed-variant": "#005049",
+                            "on-background": "#0b1c30",
+                            "on-secondary-container": "#5c647a",
+                            "on-primary": "#ffffff",
+                            "tertiary-container": "#727577",
+                            "on-primary-container": "#f4fffc",
+                            "surface-dim": "#cbdbf5",
+                            "on-secondary": "#ffffff",
+                            "on-surface": "#0b1c30",
+                            "on-tertiary-fixed-variant": "#444749",
+                            "outline": "#6d7a77",
+                            "on-tertiary-container": "#fbfdff",
+                            "secondary-fixed-dim": "#bec6e0",
+                            "surface-container-high": "#dce9ff",
+                            "inverse-primary": "#6bd8cb",
+                            "inverse-on-surface": "#eaf1ff",
+                            "surface-bright": "#f8f9ff",
+                            "surface-variant": "#d3e4fe",
+                            "outline-variant": "#bcc9c6",
+                            "surface-container": "#e5eeff",
+                            "primary": "#00685f",
+                            "tertiary-fixed-dim": "#c4c7c9",
+                            "primary-fixed-dim": "#6bd8cb",
+                            "tertiary": "#595c5e",
+                            "error-container": "#ffdad6",
+                            "on-primary-fixed": "#00201d",
+                            "primary-container": "#008378",
+                            "on-surface-variant": "#3d4947",
+                            "on-error": "#ffffff",
+                            "secondary": "#565e74",
+                            "surface": "#f8f9ff",
+                            "secondary-container": "#dae2fd",
+                            "tertiary-fixed": "#e0e3e5",
+                            "surface-container-lowest": "#ffffff",
+                            "on-secondary-fixed": "#131b2e",
+                            "primary-fixed": "#89f5e7",
+                            "surface-container-highest": "#d3e4fe",
+                            "background": "#f8f9ff",
+                            "inverse-surface": "#213145",
+                            "surface-tint": "#006a61",
+                            "on-error-container": "#93000a",
+                            "secondary-fixed": "#dae2fd",
+                            "on-tertiary": "#ffffff",
+                            "on-secondary-fixed-variant": "#3f465c",
+                            "surface-container-low": "#eff4ff"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "unit": "8px",
+                            "card-padding": "24px",
+                            "sidebar-width": "280px",
+                            "gutter": "24px",
+                            "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                            "label-sm": [
+                                    "JetBrains Mono"
+                            ],
+                            "display-lg": [
+                                    "Hanken Grotesk"
+                            ],
+                            "headline-sm": [
+                                    "Hanken Grotesk"
+                            ],
+                            "body-md": [
+                                    "Noto Sans"
+                            ],
+                            "headline-md": [
+                                    "Hanken Grotesk"
+                            ],
+                            "body-lg": [
+                                    "Noto Sans"
+                            ]
+                    },
+                    "fontSize": {
+                            "label-sm": [
+                                    "12px",
+                                    {
+                                            "lineHeight": "1.0",
+                                            "letterSpacing": "0.05em",
+                                            "fontWeight": "500"
+                                    }
+                            ],
+                            "display-lg": [
+                                    "48px",
+                                    {
+                                            "lineHeight": "1.2",
+                                            "letterSpacing": "-0.02em",
+                                            "fontWeight": "700"
+                                    }
+                            ],
+                            "headline-sm": [
+                                    "24px",
+                                    {
+                                            "lineHeight": "1.4",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "body-md": [
+                                    "16px",
+                                    {
+                                            "lineHeight": "1.6",
+                                            "fontWeight": "400"
+                                    }
+                            ],
+                            "headline-md": [
+                                    "32px",
+                                    {
+                                            "lineHeight": "1.3",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "body-lg": [
+                                    "18px",
+                                    {
+                                            "lineHeight": "1.8",
+                                            "fontWeight": "400"
+                                    }
+                            ]
+                    }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-body-md bg-background text-on-background">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface-container-low font-headline-sm text-headline-sm font-body-md text-body-md border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none docked full-width top-0 z-50 sticky">
+<div class="flex justify-between items-center h-16 px-gutter w-full max-w-container-max mx-auto">
+<!-- Brand Logo -->
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" style="font-variation-settings: 'FILL' 1;">mic</span>
+<span class="text-headline-sm font-headline-md text-primary dark:text-primary-fixed">SinhalaMinutes</span>
+</div>
+<!-- Search Bar (on right) -->
+<div class="hidden md:flex items-center flex-1 max-w-md mx-8">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-highest border border-outline-variant rounded-full py-2 pl-10 pr-4 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-on-surface transition-colors placeholder:text-on-surface-variant" placeholder="Search meetings..." type="text"/>
+</div>
+</div>
+<!-- Actions & Profile -->
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-sm text-label-sm font-bold hover:bg-primary-container transition-colors shadow-sm active:scale-95 duration-150">
+                    + New Meeting
+                </button>
+<button class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant hover:bg-secondary-container/50 dark:hover:bg-secondary-container/20 transition-colors active:scale-95 duration-150">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A close up, professional headshot of a corporate user looking confident. The lighting is high-key and clean, set against a completely minimal, bright white background. The aesthetic fits perfectly within a light mode, enterprise SaaS application environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlHJgE9rwtdkOoB4JKuhUfnrcxKw1s-5UGunP0ssQV23Z61_NUd4bMs5Zm9NMiVCEtcohfP2zDdu-sAMLxgHtEQdWsz7ysXgp1crnHhz6yC8UUoPYi2nRSYwfCz-eIMxa99Bb-ZNrKe6W75qZ2RgKLV8nSxtnrUeynv__D7XkfoI0N6ilIXXk6ItLM3EU1aWu_0iaXctXhg6CAxrJm9jtS-emyjT8T7Re7yhMSl7qay4fVbZyc2Wh3"/>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<div class="flex flex-1 w-full max-w-container-max mx-auto">
+<!-- SideNavBar -->
+<aside class="hidden md:flex bg-surface-container-low dark:bg-surface-container-lowest font-label-sm text-label-sm font-body-md text-body-md border-r border-outline-variant dark:border-outline flat no shadows w-sidebar-width shrink-0">
+<div class="flex flex-col p-4 gap-2 w-full">
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1 mt-4">
+<!-- Meetings (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary font-bold rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forum</span>
+                        Meetings
+                    </a>
+<!-- Recordings -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 hover:bg-surface-variant dark:hover:bg-inverse-surface rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">mic</span>
+                        Recordings
+                    </a>
+<!-- Settings -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant/50 hover:bg-surface-variant dark:hover:bg-inverse-surface rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+                        Settings
+                    </a>
+</nav>
+<!-- Filters -->
+<div class="mt-8 px-4">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-4">Filters</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 text-body-md text-on-surface cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary border-outline-variant" name="filter" type="radio"/>
+                            All Meetings
+                        </label>
+<label class="flex items-center gap-2 text-body-md text-on-surface cursor-pointer">
+<input class="text-primary focus:ring-primary border-outline-variant" name="filter" type="radio"/>
+                            Recent
+                        </label>
+<label class="flex items-center gap-2 text-body-md text-on-surface cursor-pointer">
+<input class="text-primary focus:ring-primary border-outline-variant" name="filter" type="radio"/>
+                            Archived
+                        </label>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Dashboard Canvas -->
+<main class="flex-1 p-gutter bg-surface">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">My Meetings</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Review and manage your transcriptions.</p>
+</div>
+</div>
+<!-- Dashboard Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main List Area (Takes 2 cols on lg) -->
+<div class="lg:col-span-2 flex flex-col gap-4">
+<!-- Meeting Card: Ready -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-shadow duration-200 relative group cursor-pointer">
+<div class="absolute top-card-padding right-card-padding">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-[#dcfce7] text-[#166534] font-label-sm text-label-sm">
+                                Ready
+                            </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 w-3/4">අද සාකච්ඡාව (Today's Discussion)</h3>
+<div class="flex items-center gap-4 font-label-sm text-label-sm text-on-surface-variant mb-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">calendar_today</span> Oct 24, 2024</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 45m</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                            Discussion focused on the upcoming Q4 deliverables and the integration of the new Sinhala language models. Action items were assigned to the engineering team.
+                        </p>
+<!-- Hover Action -->
+<div class="absolute inset-0 bg-surface/50 backdrop-blur-sm opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity rounded-xl">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-sm text-label-sm font-bold shadow-md hover:bg-primary-container active:scale-95 duration-150">
+                                View Transcript
+                            </button>
+</div>
+</div>
+<!-- Meeting Card: Processing -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-[0_4px_12px_rgba(0,0,0,0.05)] relative">
+<div class="absolute top-card-padding right-card-padding">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-[#dbeafe] text-[#1e40af] font-label-sm text-label-sm">
+<span class="material-symbols-outlined animate-spin text-[14px] mr-1">sync</span>
+                                Processing
+                            </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 w-3/4">ව්‍යාපෘති යාවත්කාලීන කිරීම (Project Update)</h3>
+<div class="flex items-center gap-4 font-label-sm text-label-sm text-on-surface-variant mb-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">calendar_today</span> Oct 23, 2024</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 20m</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2 mb-2">
+<div class="bg-primary h-2 rounded-full w-2/3 animate-pulse"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Generating transcript and summary...</p>
+</div>
+<!-- Empty State (Hidden by default, shown here for demonstration) -->
+<div class="hidden bg-surface-container-lowest border border-outline-variant border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center h-64">
+<div class="w-32 h-32 mb-4 bg-surface-variant rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[48px] text-tertiary-container">forum</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">හමුවීම් කිසිවක් නැත</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">No meetings yet. Start your first recording to see it here.</p>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label-sm text-label-sm font-bold shadow-md hover:bg-primary-container active:scale-95 duration-150 flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+                            Start Recording
+                        </button>
+</div>
+</div>
+<!-- Side Panel (Takes 1 col on lg) -->
+<div class="flex flex-col gap-6">
+<!-- Quick Stats Widget -->
+<div class="bg-surface-container-highest rounded-xl p-6 border border-outline-variant shadow-sm">
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-4">This Week</h4>
+<div class="flex justify-between items-end">
+<div>
+<span class="font-display-lg text-display-lg text-on-surface block">3.5</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Hours transcribed</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[32px]">bar_chart</span>
+</div>
+</div>
+<!-- Storage Widget -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm">
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-4">Storage</h4>
+<div class="w-full bg-surface-variant rounded-full h-2 mb-2">
+<div class="bg-primary h-2 rounded-full w-1/4"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex justify-between">
+<span>2.5 GB Used</span>
+<span>10 GB Total</span>
+</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
