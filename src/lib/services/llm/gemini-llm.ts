@@ -23,7 +23,7 @@ export class GeminiSummarizationProvider implements SummarizationService {
     }
 
     try {
-      const model = this.genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+      const model = this.genAI.getGenerativeModel({ model: "gemini-3.6-flash" });
 
       const prompt = `
 You are an expert meeting note summarizer specializing in Sinhala corporate and professional meetings.
